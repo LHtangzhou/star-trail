@@ -1,3 +1,8 @@
 # Changelog
 
-格式参考 Keep a Changelog，版本用语义化版本（MAJOR.MINOR.PATCH）。
+## [0.1.0] - 2026-11-29
+
+- 星轨一笔画 MVP：12 个手工星座关卡，一笔连完所有边。
+- 核心操作：有效起点、不能重复边、撤销/重来/提示、1–3 星、解锁下一关、本地进度。
+- 双入口：浏览器 `index.html`；抖音小游戏 `game.js` + `game.json` + `project.config.json`（appid 占位）。
+- 测试：9 条 node:test（关卡合法性/欧拉解/状态机）+ Chrome DevTools UI smoke。

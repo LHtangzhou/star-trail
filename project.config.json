@@ -1,0 +1,11 @@
+{
+  "appid": "tt0000000000000000",
+  "projectname": "star-trail",
+  "description": "星轨一笔画：10 岁左右人群的益智小游戏 MVP",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "minified": false
+  },
+  "compileType": "game"
+}
