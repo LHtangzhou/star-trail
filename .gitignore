@@ -1,0 +1,52 @@
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Secrets — 绝不入库
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.credentials*
+secrets/
+config.local.*
+
+# Dependencies
+node_modules/
+.pnpm-store/
+vendor/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Build / test output
+dist/
+build/
+out/
+target/
+coverage/
+.nyc_output/
+artifacts/
+docs/approvals/
+*.log
+logs/
+
+# 工具运行时（kit 自己单独版本化；项目里不重复提交）
+.sdlc/
+
+# Temp
+tmp/
+temp/
+cache/
+*.tmp

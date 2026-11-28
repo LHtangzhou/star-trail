@@ -1,0 +1,10 @@
+{
+  "projectName": "",
+  "defaultBranch": "main",
+  "testCommand": "",
+  "lintCommand": "",
+  "buildCommand": "",
+  "deployCommand": "",
+  "healthCheckUrl": "",
+  "checks": []
+}
