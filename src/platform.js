@@ -1,0 +1,123 @@
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory();
+  } else {
+    root.StarTrail = root.StarTrail || {};
+    root.StarTrail.platform = factory();
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  var hasTT = typeof tt !== 'undefined' && tt && typeof tt.createCanvas === 'function';
+
+  function getSize() {
+    if (hasTT) {
+      var s = tt.getSystemInfoSync();
+      return { width: s.windowWidth, height: s.windowHeight, dpr: s.pixelRatio || 1 };
+    }
+    return {
+      width: window.innerWidth,
+      height: window.innerHeight,
+      dpr: window.devicePixelRatio || 1
+    };
+  }
+
+  function createCanvas() {
+    if (hasTT) {
+      var c = tt.createCanvas();
+      var s = getSize();
+      c.width = Math.floor(s.width * s.dpr);
+      c.height = Math.floor(s.height * s.dpr);
+      return c;
+    }
+    var el = document.getElementById('game');
+    if (!el) throw new Error('找不到 #game canvas');
+    return el;
+  }
+
+  function onPointer(handler) {
+    if (hasTT) {
+      tt.onTouchStart(function (e) {
+        var t = e.touches && e.touches[0];
+        if (t) handler({ type: 'down', x: t.clientX, y: t.clientY });
+      });
+      tt.onTouchMove(function (e) {
+        var t = e.touches && e.touches[0];
+        if (t) handler({ type: 'move', x: t.clientX, y: t.clientY });
+      });
+      tt.onTouchEnd(function (e) {
+        var t = e.changedTouches && e.changedTouches[0];
+        handler({ type: 'up', x: t ? t.clientX : 0, y: t ? t.clientY : 0 });
+      });
+      return;
+    }
+
+    var canvas = createCanvas();
+    var dragging = false;
+    function point(e) {
+      var r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+    canvas.addEventListener('pointerdown', function (e) {
+      dragging = true;
+      var p = point(e);
+      handler({ type: 'down', x: p.x, y: p.y });
+      try { if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId); } catch (err) { /* synthetic events */ }
+      e.preventDefault();
+    });
+    canvas.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var p = point(e);
+      handler({ type: 'move', x: p.x, y: p.y });
+      e.preventDefault();
+    });
+    canvas.addEventListener('pointerup', function (e) {
+      dragging = false;
+      var p = point(e);
+      handler({ type: 'up', x: p.x, y: p.y });
+      e.preventDefault();
+    });
+    canvas.addEventListener('pointercancel', function () { dragging = false; });
+  }
+
+  function getItem(key) {
+    try {
+      if (hasTT) return tt.getStorageSync(key) || null;
+      return window.localStorage.getItem(key);
+    } catch (e) { return null; }
+  }
+
+  function setItem(key, value) {
+    try {
+      if (hasTT) { tt.setStorageSync(key, value); return true; }
+      window.localStorage.setItem(key, value);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function share(title) {
+    try {
+      if (hasTT && typeof tt.shareAppMessage === 'function') {
+        tt.shareAppMessage({ title: title });
+        return true;
+      }
+    } catch (e) { /* ignore */ }
+    return false;
+  }
+
+  function raf(cb) {
+    if (typeof requestAnimationFrame === 'function') return requestAnimationFrame(cb);
+    return setTimeout(function () { cb(Date.now()); }, 16);
+  }
+
+  return {
+    isDouyin: hasTT,
+    getSize: getSize,
+    createCanvas: createCanvas,
+    onPointer: onPointer,
+    getItem: getItem,
+    setItem: setItem,
+    share: share,
+    raf: raf
+  };
+});
