@@ -50,3 +50,7 @@ tmp/
 temp/
 cache/
 *.tmp
+
+# 本地部署产物
+public/
+releases/

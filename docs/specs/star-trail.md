@@ -34,7 +34,15 @@
 - `tests/`：单元测试。
 - `tools/build.js`：生成 `dist/`。
 
-## 6. 非目标
+## 6. 部署与回滚
+
+- 部署目标：本地 `public/`（静态文件），版本保存在 `releases/v<version>/`。
+- `deploy -Version x.y.z -Change <id>`：校验 G3/tag/gate 同一 SHA，执行 `ops/deploy.ps1`，再跑 `ops/smoke.js`。
+- `version.json` 写入 `version` / `deployedAt` / `tag`。
+- `rollback -Version x.y.z`：把 `releases/v<version>/` 切回 `public/`，再冒烟。
+- `public/`、`releases/` 不入库；部署/回滚证据入 `docs/releases/`。
+
+## 7. 非目标
 
 - 不做三消/合成/经营/多人/排行榜/广告/内购/登录/服务端。
 - 不做 12 关以外内容；不做正式上架。

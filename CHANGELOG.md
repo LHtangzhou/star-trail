@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.0] - 2026-11-29
+
+- 新增 deploy / smoke / rollback 命令：G3+tag+gate 同 SHA 校验，部署后自动冒烟。
+- star-trail 增加本地静态部署闭环：版本目录、public 切换、version.json、回滚。
+
 ## [0.1.0] - 2026-11-29
 
 - 星轨一笔画 MVP：12 个手工星座关卡，一笔连完所有边。
