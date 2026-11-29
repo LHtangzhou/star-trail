@@ -1,5 +1,7 @@
 # 星轨一笔画（Star Trail）
 
+> 仓库：https://github.com/LHtangzhou/star-trail
+
 10 岁左右人群的益智小游戏 MVP：从一颗星开始，一笔连完整个星座的所有线，不能重复同一条边。
 
 > 状态：可玩 MVP，**未上架**。抖音真机/开发者工具尚未验证；`project.config.json` 里的 appid 是占位符。
