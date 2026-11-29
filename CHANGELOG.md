@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.3] - 2026-11-30
+
+- 接入抖音小游戏 AppID `tte7fb91467988595002`。
+- 修复抖音模拟器编译/运行兼容：排除 tests/tools、window 判断、Canvas DPR 背景。
+- 真机第 1 关、下一关、返回选关验证通过。
+
 ## [0.2.2] - 2026-11-29
 
 - 增加 GitHub Actions `sdlc-gate` 工作流与 `ci/gate.ps1`。
