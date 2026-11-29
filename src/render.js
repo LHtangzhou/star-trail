@@ -101,6 +101,7 @@
 
     var buttons = {
       select: { x: 560, y: 48, w: 142, h: 48, label: '选关' },
+      sidebar: { x: 560, y: 110, w: 142, h: 48, label: '侧边栏' },
       undo: { x: 55, y: 1118, w: 190, h: 70, label: '↶ 撤销' },
       reset: { x: 280, y: 1118, w: 190, h: 70, label: '⟳ 重来' },
       hint: { x: 505, y: 1118, w: 190, h: 70, label: '? 提示' },
@@ -111,7 +112,7 @@
 
     function hitButton(px, py) {
       var p = toLogical(px, py);
-      var ids = ['select', 'back', 'undo', 'reset', 'hint', 'next', 'selectWin'];
+      var ids = ['select', 'sidebar', 'back', 'undo', 'reset', 'hint', 'next', 'selectWin'];
       for (var i = 0; i < ids.length; i++) {
         var b = buttons[ids[i]];
         if (p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h) return ids[i];
@@ -202,6 +203,11 @@
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(b.label, b.x + b.w / 2, b.y + b.h / 2 + 1);
+
+      // 抖音必接：侧边栏复访入口
+      if (platform && platform.isDouyin) {
+        drawButton(buttons.sidebar, true, false);
+      }
 
       // 进度条
       var x = 48, y = 155, w = 654, h = 10;
