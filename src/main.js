@@ -64,6 +64,8 @@
       ui.message = '';
       clearHint();
       lastNode = -1;
+      dragging = false;
+      renderer.clearDrag();
     }
 
     function complete() {
@@ -74,6 +76,9 @@
       saveProgress(progress);
       ui.screen = 'win';
       ui.hint = null;
+      dragging = false;
+      lastNode = -1;
+      renderer.clearDrag();
     }
 
     function reasonText(reason) {
@@ -86,19 +91,19 @@
 
     function emitState(label) {
       try {
-        console.info('[STARTRAIL] ' + label + ' path=' + (game.path || []).join('-') +
+        console.info('[STARTRAIL] ' + label + ' level=' + game.level.id + ' path=' + (game.path || []).join('-') +
           ' status=' + game.status + ' mistakes=' + game.mistakes +
           ' used=' + game.usedCount + '/' + game.totalEdges);
       } catch (e) { /* console is optional */ }
     }
 
     function tryMove(node) {
-      if (node < 0) return;
+      if (node < 0) return false;
       if (game.status === 'idle') {
         var s = game.start(node);
         if (!s.ok) message(reasonText(s.reason));
         emitState(s.ok ? 'start' : 'start-reject');
-        return;
+        return s.ok;
       }
       var r = game.move(node);
       if (!r.ok) {
@@ -107,6 +112,7 @@
         complete();
       }
       emitState(r.ok ? 'move' : 'move-reject');
+      return r.ok;
     }
 
     function act(id) {
@@ -146,6 +152,7 @@
 
     function onPointer(e) {
       if (ui.screen === 'levels') {
+        renderer.clearDrag();
         if (e.type === 'down') {
           if (renderer.hitButton(e.x, e.y) === 'back') { act('back'); return; }
           var card = renderer.hitLevelCard(e.x, e.y);
@@ -155,6 +162,7 @@
       }
 
       if (ui.screen === 'win') {
+        renderer.clearDrag();
         if (e.type === 'down') {
           var wb = renderer.hitButton(e.x, e.y);
           if (wb === 'next' || wb === 'selectWin') act(wb);
@@ -164,12 +172,16 @@
 
       if (e.type === 'down') {
         var btn = renderer.hitButton(e.x, e.y);
-        if (btn) { act(btn); return; }
+        // “下一关/返回选关”只在结算层生效，避免压住关卡底部的星。
+        if (btn === 'next' || btn === 'selectWin') btn = null;
+        if (btn) { renderer.clearDrag(); act(btn); return; }
         var n = renderer.hitNode(game.level, e.x, e.y);
         if (n >= 0) {
           dragging = true;
           lastNode = n;
+          renderer.setDrag(n, e.x, e.y);
           tryMove(n);
+          if (ui.screen !== 'play' || game.status === 'won') renderer.clearDrag();
         }
         return;
       }
@@ -177,8 +189,12 @@
       if (e.type === 'move' && dragging) {
         var m = renderer.hitNode(game.level, e.x, e.y);
         if (m >= 0 && m !== lastNode) {
-          lastNode = m;
-          tryMove(m);
+          if (tryMove(m)) lastNode = m;
+        }
+        if (ui.screen === 'play' && game.status !== 'won') {
+          renderer.setDrag(lastNode, e.x, e.y);
+        } else {
+          renderer.clearDrag();
         }
         return;
       }
@@ -186,6 +202,7 @@
       if (e.type === 'up') {
         dragging = false;
         lastNode = -1;
+        renderer.clearDrag();
       }
     }
 
