@@ -66,6 +66,7 @@
       lastNode = -1;
       dragging = false;
       renderer.clearDrag();
+      platform.track('level_start', { level: LEVELS[index].id });
     }
 
     function complete() {
@@ -79,6 +80,12 @@
       dragging = false;
       lastNode = -1;
       renderer.clearDrag();
+      platform.track('level_complete', {
+        level: id,
+        stars: stars,
+        mistakes: game.mistakes,
+        steps: Math.max(0, game.path.length - 1)
+      });
     }
 
     function reasonText(reason) {
@@ -214,6 +221,7 @@
 
     renderer.resize();
     platform.onPointer(onPointer);
+    platform.track('game_start', { level: game.level.id });
 
     if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
       window.addEventListener('resize', function () { renderer.resize(); });

@@ -12,7 +12,30 @@
   var lastShow = null;
   var sidebarSupported = false;
 
+  function track(event, data) {
+    try {
+      if (hasTT && typeof tt.reportAnalytics === 'function') {
+        tt.reportAnalytics(event, data || {});
+      }
+    } catch (e) { /* 埋点失败不影响游戏 */ }
+  }
+
   if (hasTT) {
+    // 崩溃/未处理异常上报到抖音数据分析（有则报，没有则只打 console）。
+    if (typeof tt.onError === 'function') {
+      tt.onError(function (err) {
+        var msg = String((err && err.message) || err || '').slice(0, 200);
+        console.error('[STAR_TRAIL_ERROR]', msg, err);
+        track('js_error', { message: msg });
+      });
+    }
+    if (typeof tt.onUnhandledRejection === 'function') {
+      tt.onUnhandledRejection(function (res) {
+        var msg = String((res && res.reason && res.reason.message) || res && res.reason || '').slice(0, 200);
+        console.error('[STAR_TRAIL_REJECTION]', msg);
+        track('js_rejection', { message: msg });
+      });
+    }
     // 侧边栏复访是抖音小游戏必接能力：启动时就注册 onShow，避免热启动丢失回调。
     if (typeof tt.onShow === 'function') {
       tt.onShow(function (res) { lastShow = res || {}; });
@@ -38,6 +61,7 @@
   function openSidebar() {
     if (!hasTT || typeof tt.navigateToScene !== 'function') return false;
     try {
+      track('sidebar_open', {});
       tt.navigateToScene({
         scene: 'sidebar',
         fail: function () { /* 用户取消或宿主不支持，静默 */ }
@@ -150,6 +174,7 @@
 
   return {
     isDouyin: hasTT,
+    track: track,
     canUseSidebar: canUseSidebar,
     isFromSidebar: isFromSidebar,
     openSidebar: openSidebar,
