@@ -129,6 +129,8 @@
         }
       } else if (id === 'select') {
         ui.screen = 'levels';
+      } else if (id === 'sidebar') {
+        platform.openSidebar();
       } else if (id === 'back') {
         ui.screen = 'play';
       } else if (id === 'next') {

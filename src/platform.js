@@ -9,6 +9,44 @@
   'use strict';
 
   var hasTT = typeof tt !== 'undefined' && tt && typeof tt.createCanvas === 'function';
+  var lastShow = null;
+  var sidebarSupported = false;
+
+  if (hasTT) {
+    // 侧边栏复访是抖音小游戏必接能力：启动时就注册 onShow，避免热启动丢失回调。
+    if (typeof tt.onShow === 'function') {
+      tt.onShow(function (res) { lastShow = res || {}; });
+    }
+    if (typeof tt.checkScene === 'function') {
+      tt.checkScene({
+        scene: 'sidebar',
+        success: function (res) { sidebarSupported = !!(res && res.isExist); },
+        fail: function () { sidebarSupported = false; }
+      });
+    }
+  }
+
+  function canUseSidebar() {
+    return hasTT && sidebarSupported !== false;
+  }
+
+  function isFromSidebar() {
+    var s = lastShow || {};
+    return s.scene === 'sidebar' || s.launchFrom === 'sidebar' || s.from === 'sidebar';
+  }
+
+  function openSidebar() {
+    if (!hasTT || typeof tt.navigateToScene !== 'function') return false;
+    try {
+      tt.navigateToScene({
+        scene: 'sidebar',
+        fail: function () { /* 用户取消或宿主不支持，静默 */ }
+      });
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
 
   function getSize() {
     if (hasTT) {
@@ -112,6 +150,9 @@
 
   return {
     isDouyin: hasTT,
+    canUseSidebar: canUseSidebar,
+    isFromSidebar: isFromSidebar,
+    openSidebar: openSidebar,
     getSize: getSize,
     createCanvas: createCanvas,
     onPointer: onPointer,
