@@ -222,6 +222,9 @@
     renderer.resize();
     platform.onPointer(onPointer);
     platform.track('game_start', { level: game.level.id });
+    if (globalThis.__STAR_TRAIL_BOOT_AT__) {
+      console.info('[PERF] startup_ms=' + (Date.now() - globalThis.__STAR_TRAIL_BOOT_AT__));
+    }
 
     if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
       window.addEventListener('resize', function () { renderer.resize(); });
@@ -245,12 +248,21 @@
       }
     };
 
+    var perf = { start: 0, frames: 0, logged: false };
     function loop(time) {
-      renderer.draw(game, ui, time || Date.now());
+      var now = time || Date.now();
+      if (!perf.start) perf.start = now;
+      perf.frames++;
+      if (!perf.logged && now - perf.start >= 3000) {
+        var fps = Math.round(perf.frames * 1000 / (now - perf.start));
+        console.info('[PERF] fps=' + fps);
+        platform.track('fps_sample', { fps: fps });
+        perf.logged = true;
+      }
+      renderer.draw(game, ui, now);
       platform.raf(loop);
     }
-    platform.raf(loop);
-  }
+    platform.raf(loop);  }
 
   if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
     if (document.readyState === 'loading') {

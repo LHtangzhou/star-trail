@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.9] - 2026-11-30
+
+- 新增性能预算门禁（包体/文件数）与启动/FPS 采样。
+- 新增 DORA 基线、性能基线、SLO 草案。
+- 新增隐私/儿童保护/软著/审核清单草案。
+- 新增 `evidence-pr`：发布证据自动开 PR 过 `sdlc-gate` 合并。
+
 ## [0.2.8] - 2026-11-30
 
 - 接入抖音基础埋点与崩溃上报：game_start/level_start/level_complete/sidebar_open/js_error。

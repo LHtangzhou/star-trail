@@ -65,6 +65,14 @@ npm run build
 .\sdlc.cmd rollback -Version 0.1.0
 ```
 
+受保护 main 下，发布证据用一条命令走 PR：
+
+```powershell
+npm run evidence-pr -- 0.2.8
+```
+
+它创建 `change/evidence-v<version>` 分支、提交 `docs/releases/`，再调用 `sdlc pr` 过 `sdlc-gate` 并合并。
+
 - `ops/deploy.ps1`：`dist/` → `releases/v<version>/`，旧 `public/` 备份，再复制到 `public/`，写 `version.json`。
 - `ops/smoke.js`：本地临时 HTTP 检查首页/入口/version.json。
 - `ops/rollback.ps1`：`releases/v<version>/` 切回 `public/`，写版本文件。

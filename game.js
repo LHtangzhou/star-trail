@@ -1,4 +1,5 @@
 // 抖音小游戏入口：所有模块通过 UMD 的 CommonJS 分支加载。
+globalThis.__STAR_TRAIL_BOOT_AT__ = Date.now();
 try {
   require('./src/main.js');
 } catch (e) {
