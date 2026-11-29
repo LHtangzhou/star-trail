@@ -1,10 +1,12 @@
 {
-  "projectName": "",
+  "projectName": "star-trail",
   "defaultBranch": "main",
   "testCommand": "",
   "lintCommand": "",
   "buildCommand": "",
-  "deployCommand": "",
+  "deployCommand": "pwsh -NoProfile -File .\\ops\\deploy.ps1 -Version {version}",
+  "rollbackCommand": "pwsh -NoProfile -File .\\ops\\rollback.ps1 -Version {version}",
+  "smokeCommand": "node ops/smoke.js",
   "healthCheckUrl": "",
   "checks": []
 }
