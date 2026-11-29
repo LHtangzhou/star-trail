@@ -34,6 +34,22 @@ npx serve .
 
 适配层在 `src/platform.js`，浏览器与抖音共用同一套 `src/levels.js`、`src/engine.js`、`src/render.js`。
 
+## 交付闭环
+
+`release` 只封版；部署/冒烟/回滚用：
+
+```powershell
+npm run build
+.\sdlc.cmd deploy -Version 0.2.1 -Change <id>
+.\sdlc.cmd smoke -Version 0.2.1
+.\sdlc.cmd rollback -Version 0.1.0
+```
+
+- `ops/deploy.ps1`：`dist/` → `releases/v<version>/`，旧 `public/` 备份，再复制到 `public/`，写 `version.json`。
+- `ops/smoke.js`：本地临时 HTTP 检查首页/入口/version.json。
+- `ops/rollback.ps1`：`releases/v<version>/` 切回 `public/`，写版本文件。
+- `public/`、`releases/` 是本地部署产物，gitignore；部署/回滚证据在 `docs/releases/`。
+
 ## 开发
 
 ```powershell
