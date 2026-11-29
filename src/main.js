@@ -134,11 +134,15 @@
           message('这一步已经没有可走的提示了');
         }
       } else if (id === 'select') {
+        renderer.clearDrag();
         ui.screen = 'levels';
+        console.info('[UI] screen=levels');
       } else if (id === 'sidebar') {
         platform.openSidebar();
       } else if (id === 'back') {
+        renderer.clearDrag();
         ui.screen = 'play';
+        console.info('[UI] screen=play');
       } else if (id === 'next') {
         if (index >= LEVELS.length - 1) {
           ui.screen = 'levels';
@@ -154,7 +158,9 @@
       if (ui.screen === 'levels') {
         renderer.clearDrag();
         if (e.type === 'down') {
-          if (renderer.hitButton(e.x, e.y) === 'back') { act('back'); return; }
+          // 选关页右上角是“返回”，与游戏页“选关”共用同一块区域。
+          var b = renderer.hitButton(e.x, e.y);
+          if (b === 'back' || b === 'select') { act('back'); return; }
           var card = renderer.hitLevelCard(e.x, e.y);
           if (card >= 0 && card + 1 <= progress.unlocked) loadLevel(card);
         }
