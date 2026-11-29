@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.8] - 2026-11-30
+
+- 接入抖音基础埋点与崩溃上报：game_start/level_start/level_complete/sidebar_open/js_error。
+- 增加 12 关真机验收清单；分支保护已开启（public + PR + sdlc-gate）。
+
 ## [0.2.7] - 2026-11-30
 
 - 修复选关页“返回”被“选关”按钮命中吞掉的问题；返回当前关卡。

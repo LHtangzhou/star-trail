@@ -38,10 +38,21 @@ npx serve .
 
 ## CI 与分支保护
 
-- `.github/workflows/sdlc-gate.yml`：PR/main push 时 checkout 项目 + `automation-hub`，运行 `ci/gate.ps1`。
+- 仓库已设为 **public**，`main` 已开启分支保护：必须 PR、required check `sdlc-gate`、0 approval（单人不能自批）、禁止直推/force push/删除，管理员同样受限。
+- 实测直推 `main` 被拒绝：`Changes must be made through a pull request`。
+- `.github/workflows/sdlc-gate.yml`：PR 时 checkout 项目 + `automation-hub`，运行 `ci/gate.ps1`。
 - 需要仓库变量 `SDLC_HUB_REPOSITORY`（hub 仓库）和 `SDLC_HUB_REF`（固定 tag）；私有 hub 还需 `SDLC_HUB_TOKEN`。
-- `main` 保护：PR + 1 approval + required check `sdlc-gate` + 禁止 force push/删除 + `v*` tag 保护。详见 hub `ci/README.md`。
-- 本机没有 gh/token，未在真实 GitHub runner 上跑过；只验证了本地 `ci/gate.ps1` 与 bare remote 钩子。
+
+## 观测
+
+抖音端已接基础埋点（`tt.reportAnalytics`，失败不影响游戏）：
+
+- `game_start`
+- `level_start` / `level_complete`（含 stars / mistakes / steps）
+- `sidebar_open`
+- `js_error` / `js_rejection` / `boot_error`
+
+入口：`src/platform.js`；数据在抖音开放平台的数据分析里看。没有自建后端。
 
 ## 交付闭环
 

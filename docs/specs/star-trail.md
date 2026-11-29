@@ -46,7 +46,7 @@
 
 - `.github/workflows/sdlc-gate.yml`：PR/main push 时 checkout 项目 + `automation-hub`，运行 `ci/gate.ps1`，上传 `artifacts/`。
 - `ci/gate.ps1`：从 `SDLC_HUB` 或 `../automation-hub` 找 hub，调用 `sdlc.ps1 gate -Full`；找不到 hub 直接失败，不静默降级。
-- 分支保护：`main` 需 PR + 1 approval + required check `sdlc-gate`；禁止 force push/删除；tag `v*` 保护。详见 hub `ci/README.md`。
+- 分支保护：`main` 必须 PR、required check `sdlc-gate`、0 approval（单人不能自批）、禁止 force push/删除、管理员同样受限。仓库已 public。详见 hub `ci/README.md`。
 - 本地 bare remote 钩子只做模拟：main 只接受 merge 提交，`v*` 只接受 annotated tag。
 
 ## 9. 非目标
