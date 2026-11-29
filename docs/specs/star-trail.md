@@ -42,7 +42,14 @@
 - `rollback -Version x.y.z`：把 `releases/v<version>/` 切回 `public/`，再冒烟。
 - `public/`、`releases/` 不入库；部署/回滚证据入 `docs/releases/`。
 
-## 7. 非目标
+## 8. CI 与分支保护
+
+- `.github/workflows/sdlc-gate.yml`：PR/main push 时 checkout 项目 + `automation-hub`，运行 `ci/gate.ps1`，上传 `artifacts/`。
+- `ci/gate.ps1`：从 `SDLC_HUB` 或 `../automation-hub` 找 hub，调用 `sdlc.ps1 gate -Full`；找不到 hub 直接失败，不静默降级。
+- 分支保护：`main` 需 PR + 1 approval + required check `sdlc-gate`；禁止 force push/删除；tag `v*` 保护。详见 hub `ci/README.md`。
+- 本地 bare remote 钩子只做模拟：main 只接受 merge 提交，`v*` 只接受 annotated tag。
+
+## 9. 非目标
 
 - 不做三消/合成/经营/多人/排行榜/广告/内购/登录/服务端。
 - 不做 12 关以外内容；不做正式上架。

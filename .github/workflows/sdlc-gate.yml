@@ -1,0 +1,49 @@
+name: sdlc
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    name: sdlc-gate
+    runs-on: windows-latest
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Checkout automation hub
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.SDLC_HUB_REPOSITORY }}
+          ref: ${{ vars.SDLC_HUB_REF || 'main' }}
+          path: .automation-hub
+          token: ${{ secrets.SDLC_HUB_TOKEN || github.token }}
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Run SDLC gate
+        shell: pwsh
+        env:
+          SDLC_HUB: ${{ github.workspace }}\.automation-hub
+        run: ./ci/gate.ps1
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sdlc-evidence
+          path: |
+            artifacts/
+            docs/releases/
+          if-no-files-found: warn

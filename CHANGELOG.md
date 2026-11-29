@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.2] - 2026-11-29
+
+- 增加 GitHub Actions `sdlc-gate` 工作流与 `ci/gate.ps1`。
+- 增加分支保护 runbook 与本地 bare remote pre-receive 验证。
+
 ## [0.2.1] - 2026-11-29
 
 - 修复回滚后 `version.json` 缺失：deploy 写入 release 目录，rollback 写入 public。
