@@ -37,6 +37,7 @@
     var ctx = canvas.getContext('2d');
     var view = { w: 0, h: 0, dpr: 1, scale: 1, ox: 0, oy: 0 };
     var stars = makeStars(90);
+    var dragState = null;
 
     function makeStars(n) {
       var out = [];
@@ -330,6 +331,29 @@
         ctx.fill();
         ctx.restore();
       });
+
+      // 手指跟随预览线：从当前星到手指位置，松手/换星前一直可见。
+      if (dragState && dragState.node >= 0 && ui && ui.screen === 'play') {
+        var from = nodePos(level, dragState.node);
+        var to = toLogical(dragState.x, dragState.y);
+        ctx.save();
+        ctx.strokeStyle = 'rgba(94,234,212,0.62)';
+        ctx.lineWidth = 6;
+        ctx.setLineDash([16, 12]);
+        ctx.shadowColor = 'rgba(94,234,212,0.75)';
+        ctx.shadowBlur = 14;
+        ctx.beginPath();
+        ctx.moveTo(from.x, from.y);
+        ctx.lineTo(to.x, to.y);
+        ctx.stroke();
+        ctx.restore();
+        ctx.save();
+        ctx.fillStyle = 'rgba(94,234,212,0.85)';
+        ctx.beginPath();
+        ctx.arc(to.x, to.y, 9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
     }
 
     function drawHintPanel(game, ui) {
@@ -478,6 +502,14 @@
     // 逻辑视口用于调试
     function getView() { return { w: W, h: H, scale: view.scale, ox: view.ox, oy: view.oy }; }
 
+    function setDrag(node, x, y) {
+      dragState = { node: node, x: x, y: y };
+    }
+
+    function clearDrag() {
+      dragState = null;
+    }
+
     return {
       resize: resize,
       draw: draw,
@@ -485,7 +517,9 @@
       hitButton: hitButton,
       hitLevelCard: hitLevelCard,
       toLogical: toLogical,
-      getView: getView
+      getView: getView,
+      setDrag: setDrag,
+      clearDrag: clearDrag
     };
   }
 
