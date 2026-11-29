@@ -84,11 +84,20 @@
       return '这一步不行';
     }
 
+    function emitState(label) {
+      try {
+        console.info('[STARTRAIL] ' + label + ' path=' + (game.path || []).join('-') +
+          ' status=' + game.status + ' mistakes=' + game.mistakes +
+          ' used=' + game.usedCount + '/' + game.totalEdges);
+      } catch (e) { /* console is optional */ }
+    }
+
     function tryMove(node) {
       if (node < 0) return;
       if (game.status === 'idle') {
         var s = game.start(node);
         if (!s.ok) message(reasonText(s.reason));
+        emitState(s.ok ? 'start' : 'start-reject');
         return;
       }
       var r = game.move(node);
@@ -97,6 +106,7 @@
       } else if (r.won) {
         complete();
       }
+      emitState(r.ok ? 'move' : 'move-reject');
     }
 
     function act(id) {
@@ -180,7 +190,7 @@
     renderer.resize();
     platform.onPointer(onPointer);
 
-    if (typeof window !== 'undefined') {
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
       window.addEventListener('resize', function () { renderer.resize(); });
     }
 
@@ -188,6 +198,8 @@
       get game() { return game; },
       get ui() { return ui; },
       get progress() { return progress; },
+      get canvas() { return canvas; },
+      get view() { return renderer.getView(); },
       loadLevel: loadLevel,
       act: act,
       screenPos: function (i) {
@@ -207,7 +219,7 @@
     platform.raf(loop);
   }
 
-  if (typeof document !== 'undefined') {
+  if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', start);
     } else {

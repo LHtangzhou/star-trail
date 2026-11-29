@@ -448,8 +448,9 @@
     }
 
     function draw(game, ui, time) {
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
       drawBackground(time);
+      apply();
       drawStars(time);
       apply();
 
