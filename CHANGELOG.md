@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.5] - 2026-11-30
+
+- gate 新增覆盖率阈值、依赖审计、SBOM 三项必过检查。
+- 新增 12 关自动通关测试；覆盖率 line 92.13% / branch 72.64% / funcs 90.24%。
+
 ## [0.2.4] - 2026-11-30
 
 - 接入抖音必接的侧边栏复访能力：`tt.onShow`、`tt.checkScene`、`tt.navigateToScene`。
