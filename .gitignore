@@ -51,6 +51,6 @@ temp/
 cache/
 *.tmp
 
-# 本地部署产物
-public/
-releases/
+# 本地部署产物（只忽略项目根目录，不忽略 docs/releases 证据）
+/public/
+/releases/
