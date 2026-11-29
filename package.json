@@ -1,6 +1,6 @@
 {
   "name": "star-trail",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "private": true,
   "description": "星轨一笔画：10 岁左右人群的抖音小游戏 MVP",
   "scripts": {
@@ -9,6 +9,9 @@
     "build": "node tools/build.js",
     "coverage": "node tools/coverage.js",
     "sbom": "node tools/sbom.js",
-    "audit": "node tools/deps-audit.js"
+    "audit": "node tools/deps-audit.js",
+    "perf": "node tools/perf.js",
+    "dora": "node tools/dora.js",
+    "evidence-pr": "pwsh -NoProfile -File tools/evidence-pr.ps1"
   }
 }
