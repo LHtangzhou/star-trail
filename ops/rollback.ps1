@@ -19,4 +19,10 @@ if (Test-Path $public) {
     Write-Host "回滚前版本已保存：$backup"
 }
 Copy-Item $target $public -Recurse -Force
+$info = [ordered]@{
+    version      = $Version
+    rolledBackAt = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss')
+    tag          = "v$Version"
+}
+$info | ConvertTo-Json | Set-Content (Join-Path $public 'version.json') -Encoding utf8
 Write-Host "已回滚到 v$Version -> $public"
