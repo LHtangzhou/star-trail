@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.1] - 2026-11-29
+
+- 修复回滚后 `version.json` 缺失：deploy 写入 release 目录，rollback 写入 public。
+
 ## [0.2.0] - 2026-11-29
 
 - 新增 deploy / smoke / rollback 命令：G3+tag+gate 同 SHA 校验，部署后自动冒烟。

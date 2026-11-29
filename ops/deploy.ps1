@@ -33,5 +33,7 @@ $info = [ordered]@{
     deployedAt = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss')
     tag        = "v$Version"
 }
+# release 目录也写一份，回滚时才有 version.json
+$info | ConvertTo-Json | Set-Content (Join-Path $target 'version.json') -Encoding utf8
 $info | ConvertTo-Json | Set-Content (Join-Path $public 'version.json') -Encoding utf8
 Write-Host "已部署 v$Version -> $public"
