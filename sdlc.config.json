@@ -9,9 +9,30 @@
   "smokeCommand": "node ops/smoke.js",
   "healthCheckUrl": "",
   "checks": [
-    { "name": "覆盖率", "command": "node tools/coverage.js", "required": true },
-    { "name": "依赖漏洞", "command": "node tools/deps-audit.js", "required": true },
-    { "name": "SBOM", "command": "node tools/sbom.js", "required": true },
-    { "name": "性能预算", "command": "node tools/perf.js", "required": true }
+    {
+      "name": "覆盖率",
+      "command": "node tools/coverage.js",
+      "required": true
+    },
+    {
+      "name": "依赖漏洞",
+      "command": "node tools/deps-audit.js",
+      "required": true
+    },
+    {
+      "name": "SBOM",
+      "command": "node tools/sbom.js",
+      "required": true
+    },
+    {
+      "name": "性能预算",
+      "command": "node tools/perf.js",
+      "required": true
+    },
+    {
+      "name": "素材合规",
+      "command": "node tools/asset-check.js",
+      "required": true
+    }
   ]
 }

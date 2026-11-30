@@ -12,6 +12,7 @@
     "audit": "node tools/deps-audit.js",
     "perf": "node tools/perf.js",
     "dora": "node tools/dora.js",
-    "evidence-pr": "pwsh -NoProfile -File tools/evidence-pr.ps1"
+    "evidence-pr": "pwsh -NoProfile -File tools/evidence-pr.ps1",
+    "assets": "node tools/asset-check.js"
   }
 }
