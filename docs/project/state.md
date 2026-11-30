@@ -14,12 +14,17 @@
 - GitHub PR + required `sdlc-gate` + 分支保护
 - 抖音测试版本 v0.2.9 上传成功
 - 12 关真机已由用户走完
+- 项目记忆三件套：constitution / state / roadmap
+- `sdlc brief`：一页纸上下文，已实测
+- `sdlc review`：评审包生成，明确“待独立评审”
+- `automation-switcher`：composer hero 胶囊 + `/automation` 双入口，视觉确认通过
+- `douyin-ide` 已项目级化，全局不再加载
 
 ## 进行中
 
-- 项目记忆：constitution / state / roadmap（本变更）
-- `sdlc brief` 已可用；项目三件套补齐后 brief 才完整
-- 选择框、`sdlc review`、素材合规 gate：未实现
+- 素材合规清单 + gate（项目暂无外部素材）
+- 官方合规来源清单（需真实 URL/日期/条款）
+- 行业/竞品 desk research（需来源，不编）
 
 ## 风险/已知缺口
 
@@ -28,12 +33,13 @@
 - 隐私政策 URL、儿童个人信息规则、软著材料未完成
 - 抖音后台是否收到埋点数据未确认
 - 分支保护 0 approval（单人不能自批），没有第二人复核
+- `sdlc review` 只生成评审包，独立评审仍需子代理/人填写
 
 ## 下一步
 
-1. 项目记忆三件套合并
-2. `sdlc review` 评审包
-3. 自动化选择框（先 关闭/SDLC）
-4. 素材清单 + gate
-5. 官方合规来源清单
-6. 低端真机性能 + SLO 基线
+1. 素材清单 + gate（先声明“无外部素材”）
+2. 官方合规来源清单
+3. 行业/竞品 desk research
+4. 5 人儿童试玩脚本与执行
+5. 低端真机性能 + SLO 基线
+6. `sdlc learn` 经验回流命令
