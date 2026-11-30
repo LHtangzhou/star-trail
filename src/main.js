@@ -36,6 +36,10 @@
     var lastNode = -1;
     var messageTimer = null;
     var hintTimer = null;
+    var launch = (typeof tt !== 'undefined' && typeof tt.getLaunchOptionsSync === 'function')
+      ? tt.getLaunchOptionsSync()
+      : null;
+    var DEBUG = !!(launch && launch.query && launch.query.debug === '1');
     var ui = {
       screen: 'play',
       message: '',
@@ -72,10 +76,11 @@
     function complete() {
       var id = game.level.id;
       var stars = game.stars();
+      // 先切到领奖层，再写进度：存储异常也不能让“画着领奖页、点击还当游戏页”的状态出现。
+      ui.screen = 'win';
       progress.stars[id] = Math.max(progress.stars[id] || 0, stars);
       progress.unlocked = Math.max(progress.unlocked, Math.min(LEVELS.length, id + 1));
       saveProgress(progress);
-      ui.screen = 'win';
       ui.hint = null;
       dragging = false;
       lastNode = -1;
@@ -174,10 +179,16 @@
         return;
       }
 
-      if (ui.screen === 'win') {
+      if (ui.screen === 'win' || game.status === 'won') {
         renderer.clearDrag();
         if (e.type === 'down') {
           var wb = renderer.hitButton(e.x, e.y);
+          if (DEBUG) {
+            console.info('[UI] win tap x=' + Math.round(e.x) + ' y=' + Math.round(e.y) + ' hit=' + wb + ' screen=' + ui.screen + ' status=' + game.status);
+            if (typeof tt !== 'undefined' && typeof tt.showToast === 'function') {
+              tt.showToast({ title: 'tap ' + Math.round(e.x) + ',' + Math.round(e.y) + ' → ' + wb, icon: 'none' });
+            }
+          }
           if (wb === 'next' || wb === 'selectWin') act(wb);
         }
         return;
