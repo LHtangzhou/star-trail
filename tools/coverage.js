@@ -8,7 +8,13 @@ const files = fs.readdirSync(path.join(root, 'tests'))
   .map((f) => path.join('tests', f));
 
 const thresholds = { line: 80, branch: 65, funcs: 80 };
-const run = spawnSync(process.execPath, ['--experimental-test-coverage', '--test', ...files], {
+const run = spawnSync(process.execPath, [
+  '--experimental-test-coverage',
+  // Canvas 绘制代码靠真机/浏览器验证；单元覆盖率只统计可断言的逻辑。
+  '--test-coverage-exclude=src/render.js',
+  '--test',
+  ...files,
+], {
   cwd: root,
   encoding: 'utf8'
 });
