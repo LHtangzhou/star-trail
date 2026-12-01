@@ -270,7 +270,13 @@
         platform.track('fps_sample', { fps: fps });
         perf.logged = true;
       }
-      renderer.draw(game, ui, now);
+      try {
+        renderer.draw(game, ui, now);
+      } catch (e) {
+        // 单帧绘制失败不能停掉 raf 循环；否则画面静止、看起来像死机。
+        try { console.error('[RENDER] frame failed:', e && e.message ? e.message : e); } catch (ignored) { /* console optional */ }
+        ui.message = '渲染异常，请重试';
+      }
       platform.raf(loop);
     }
     platform.raf(loop);  }
