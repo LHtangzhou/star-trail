@@ -1,6 +1,6 @@
 {
   "name": "star-trail",
-  "version": "0.2.10",
+  "version": "0.2.11",
   "private": true,
   "description": "星轨一笔画：10 岁左右人群的抖音小游戏 MVP",
   "scripts": {
