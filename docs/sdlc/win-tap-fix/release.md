@@ -17,10 +17,11 @@
 ## AC2 接受理由与残余风险
 
 - AC2（返回选关）由用户在 iPhone 16 实机确认通过，未提供独立截图；
-- 同一 `hitButton` 路径已由 `tests/main-sequence.test.js` 覆盖；
+- 同一派发/状态迁移已由 `tests/main-sequence.test.js` 覆盖；命中矩形由 `tests/win-hit.test.js` 的同源视口用例覆盖；
 - 残余风险：没有 AC2 截图/录屏，后续真机回归补；
 - 该风险不阻断已发布的 v0.2.10 测试版，不作为正式上架的唯一证据。
 
 ## 回滚
 
 - 还原 `src/main.js` 的 complete/onPointer 改动
+- 类型：纯代码；无数据迁移；RTO ≤ 1 分钟（源码级）
