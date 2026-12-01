@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.12] - 2026-12-02
+
+- release-pr 等待 sdlc-gate 注册的回归验证。
+- 无运行时变更。
+
 ## [0.2.11] - 2026-12-01
 
 - 流程验证：release-pr + 聚合 G3 + 合并后 gate + 最终 main tag。
@@ -69,4 +74,5 @@
 - 核心操作：有效起点、不能重复边、撤销/重来/提示、1–3 星、解锁下一关、本地进度。
 - 双入口：浏览器 `index.html`；抖音小游戏 `game.js` + `game.json` + `project.config.json`（appid 占位）。
 - 测试：9 条 node:test（关卡合法性/欧拉解/状态机）+ Chrome DevTools UI smoke。
+
 
