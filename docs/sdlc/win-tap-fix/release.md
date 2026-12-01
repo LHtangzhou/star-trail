@@ -13,6 +13,7 @@
 - [x] gate -Full（最终 SHA e029ff5）
 - [x] G3 人工批准（By 用户）
 - [x] v0.2.10 测试版上传：https://t.zijieimg.com/i4Rjqyuu/
+- [x] 证据：`docs/reports/iphone16-2026-12-01.md`、`docs/reports/vivo-hint-2026-12-01.md`、`artifacts/gate-latest.md`
 
 ## AC2 接受理由与残余风险
 

@@ -1,0 +1,29 @@
+{
+  "changeId": "hint-freeze-fix",
+  "title": "修复撤销后提示死机",
+  "size": "S",
+  "createdAt": "2026-12-01 14:19:28",
+  "gates": {
+    "G1": {
+      "decision": "pending",
+      "by": "",
+      "at": "",
+      "sha": "",
+      "note": ""
+    },
+    "G2": {
+      "decision": "pending",
+      "by": "",
+      "at": "",
+      "sha": "",
+      "note": ""
+    },
+    "G3": {
+      "decision": "approve",
+      "by": "用户",
+      "at": "2026-12-01 23:47:51",
+      "sha": "b868c558a389867ed3cb71e7e9550d9ebf205776",
+      "note": "v0.2.10 final main b868c55; aggregate release approval"
+    }
+  }
+}
