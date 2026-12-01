@@ -131,6 +131,7 @@
       if (id === 'undo') {
         game.undo();
         message('');
+        clearHint();
       } else if (id === 'reset') {
         game.reset();
         message('');
@@ -153,8 +154,10 @@
         platform.openSidebar();
       } else if (id === 'back') {
         renderer.clearDrag();
-        ui.screen = 'play';
-        console.info('[UI] screen=play');
+        // 从选关页返回时，若本关已经赢了，必须回到领奖层；
+        // 否则 status='won' 会把游戏页点击全部吞掉。
+        ui.screen = game.status === 'won' ? 'win' : 'play';
+        console.info('[UI] screen=' + ui.screen);
       } else if (id === 'next') {
         if (index >= LEVELS.length - 1) {
           ui.screen = 'levels';
