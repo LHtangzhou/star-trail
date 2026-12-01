@@ -1,0 +1,29 @@
+{
+  "changeId": "win-tap-fix",
+  "title": "修复 iOS 领奖页下一关无响应",
+  "size": "S",
+  "createdAt": "2026-11-30 20:52:38",
+  "gates": {
+    "G1": {
+      "decision": "pending",
+      "by": "",
+      "at": "",
+      "sha": "",
+      "note": ""
+    },
+    "G2": {
+      "decision": "pending",
+      "by": "",
+      "at": "",
+      "sha": "",
+      "note": ""
+    },
+    "G3": {
+      "decision": "approve",
+      "by": "用户",
+      "at": "2026-12-01 23:47:50",
+      "sha": "b868c558a389867ed3cb71e7e9550d9ebf205776",
+      "note": "v0.2.10 final main b868c55; aggregate release approval"
+    }
+  }
+}
