@@ -274,22 +274,29 @@
       });
       var highlightStarts = game.status === 'idle' && odd.length === 2;
 
-      // 提示边：琥珀色虚线 + 呼吸
+      // 提示边：低端机安全的实线高亮；不用 shadowBlur/虚线动画。
       if (ui && ui.hint) {
-        var ha = nodePos(level, ui.hint.a);
-        var hb = nodePos(level, ui.hint.b);
-        ctx.save();
-        ctx.strokeStyle = COLORS.amber;
-        ctx.lineWidth = 7;
-        ctx.setLineDash([14, 10]);
-        ctx.lineDashOffset = -Date.now() / 40;
-        ctx.shadowColor = 'rgba(251,191,36,0.9)';
-        ctx.shadowBlur = 16;
-        ctx.beginPath();
-        ctx.moveTo(ha.x, ha.y);
-        ctx.lineTo(hb.x, hb.y);
-        ctx.stroke();
-        ctx.restore();
+        try {
+          var ha = nodePos(level, ui.hint.a);
+          var hb = nodePos(level, ui.hint.b);
+          ctx.save();
+          ctx.strokeStyle = 'rgba(251,191,36,0.22)';
+          ctx.lineWidth = 16;
+          ctx.beginPath();
+          ctx.moveTo(ha.x, ha.y);
+          ctx.lineTo(hb.x, hb.y);
+          ctx.stroke();
+          ctx.strokeStyle = COLORS.amber;
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.moveTo(ha.x, ha.y);
+          ctx.lineTo(hb.x, hb.y);
+          ctx.stroke();
+          ctx.restore();
+        } catch (e) {
+          try { console.warn('[RENDER] hint failed:', e && e.message ? e.message : e); } catch (ignored) { /* console optional */ }
+          try { ctx.restore(); } catch (ignored) { /* restore may already have run */ }
+        }
       }
 
       level.nodes.forEach(function (_, i) {
