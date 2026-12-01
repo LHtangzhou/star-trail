@@ -856,3 +856,161 @@ AC1 / AC3 / AC4 有成立证据；AC2 无设备证据但接受理由与残余风
 - 安全评审：agent-36（基于 gate 证据 + 只读走查）
 - 日期：2026-12-01
 - 说明：本记录为独立评审意见，不代表批准。G3 以 `docs/approvals/win-tap-fix.json` 为准（`approve` / `用户` / `e029ff5`）。本轮只追加本文件到 `docs/reviews/win-tap-fix.md`，未改 `src` / `main`、未提交、未发布；评审后除本文件外工作树为空。
+
+---
+
+# 第八轮复审：E3 关闭条件复核与最终放行判定（2026-12-01）
+
+- 评审对象：`change/release-doc-fix` @ `5de567c`（`docs: close E3 hit-test note`）；对照 `main` @ `5d1e741`、tag `v0.2.10` → `67e7bd3`、gate/G3 @ `e029ff5`
+- 评审人：agent-37（独立上下文，未参与实现）
+- 评审方式：两阶段——先规格符合性（AC / 边界 / 不做清单 / 第七轮 C1、C2、F6），再代码质量（错误处理 / 安全 / 测试）；只读复跑 + 证据目视
+- 声明：**只评审，未改 `src`、`main`、测试，未提交、未发布、未调用 `sdlc_review`。** 本轮未跑 `gate`（会覆盖 `artifacts/gate-latest.*`），只读既有 gate 证据并独立跑 `node --test`。文中「关闭」只表示该条关闭条件成立，不作「已修复」认定。
+
+**本轮结论：通过。** 第七轮唯一的必做条件 C1 已按证据改准；C2、F6 同时完成。未发现阻断项。AC2 仍无设备截图，属已落文的知情接受与残余风险；其余为未验证项/后续项，不阻断本次放行。
+
+## 39. 证据快照（第八轮）
+
+| 项 | 内容 |
+|---|---|
+| 仓库 / 分支 / HEAD | `D:\projects\star-trail`，`change/release-doc-fix` @ `5de567c`；`main` @ `5d1e741`；`git rev-list --count main..HEAD` = 2；评审开始时 `git status --porcelain` 为空 |
+| 本轮提交范围 | `5de567c` 只动 3 个文件：`docs/sdlc/win-tap-fix/release.md`（+2/−1）、`docs/sdlc/win-tap-fix/test-plan.md`（+1/−1）、`docs/reviews/win-tap-fix.md`（+154）；`git diff main..HEAD --stat` 也只有这 3 个文档 |
+| 代码等同性 | `git diff e029ff5 HEAD -- src tests tools` **为空**；`git diff --check main..HEAD` 无输出；自封版起没有运行时代码变化 |
+| 门禁 | `artifacts/gate-latest.json`：`result=pass`、`commit=e029ff5`、`branch=change/release-record`、`time=2026-12-01 17:07:07`、10 执行 / 3 跳过 / 0 不可用；含「构建」→ `-Full`；`gate-latest.md:11` 全仓密钥扫描 pass |
+| 测试（本评审复跑） | `node --test tests/*.test.js` → **17 pass / 0 fail**，1.73s；gate 的「项目测试」输出同为 17/17 |
+| 审批（G3） | `docs/approvals/win-tap-fix.json:21-27`：`approve` / by `用户` / `2026-12-01 17:07:08` / sha `e029ff5` / note「v0.2.10 release; iPhone16 next screenshot, select/back tester-confirmed」；`hint-freeze-fix` / `main-sequence-tests` 同 SHA、note 为 aggregate 批准 |
+| 封版 | `v0.2.10` 为 annotated tag（`2e1c6c5`）→ `67e7bd3`；`package.json:3` = `0.2.10`；`e029ff5` 是 tag 之后的发布记录提交，`git diff e029ff5 HEAD -- src tests tools` 为空 |
+| 发布单（win-tap-fix） | `release.md:3`「已发布，已上传测试版」；`:9` 17/17；`:10` 第 11 关截图（10→11）；`:11` 9→10 tester-confirmed；`:12` AC2 tester-confirmed；`:13-15` gate/G3/上传；`:19-22` AC2 接受理由与残余风险；`:26-27` 回滚步骤与类型 |
+| 测试计划 | `test-plan.md:9` T5 已从 12/12 改为 `17/17 tests` |
+| C1 载体 | `release.md:20`：「同一派发/状态迁移已由 `tests/main-sequence.test.js` 覆盖；命中矩形由 `tests/win-hit.test.js` 的同源视口用例覆盖」 |
+| 真机截图 | `docs/reports/assets/iphone16-next-level11.jpg`（已入库，1179×2556）：第 11 关「风筝」0/6、toast `tap 251,516 → next`（本评审目视）；`src/render.js:110` next 矩形 180–570 × 820–898，iPhone 16 393×852 下 scale≈0.524、oy≈76.5，(251,516) → 逻辑 (479,839) 落在矩形内，toast 文本与 `src/main.js:190-192` 一致 |
+| 发布记录 / 上传 | `docs/releases/release-v0.2.10.md:16` 封版 G3（`67e7bd3`）；`:62-67` 聚合 G3 `e029ff5`、最终 gate、上传、iPhone/vivo 结论；`docs/reports/upload-0.2.10.md:6-8` 上传 `ok: true` |
+| 工件 / 规格 | `docs/sdlc/win-tap-fix/` 有 `intake` / `test-plan` / `release` / `coverage-note`，无 `prd` / `rfc` / `spec-delta`（S 档不强制）；`docs/specs/star-trail.md:59` 最后更新 2026-11-29，未记录领奖层语义 |
+| 入库边界 | `.gitignore` 忽略 `artifacts/` 与 `docs/approvals/`；gate 报告、审批 JSON、部分 vivo 截图只在本机 |
+
+## 40. 第七轮 C1 / C2 / F6 复核
+
+| 编号 | 第七轮关闭条件 | 本轮事实 | 判定 |
+|---|---|---|---|
+| **C1** | 把 `release.md:20` 的「同一 `hitButton` 路径」改准：`main-sequence` 只覆盖派发/状态迁移，命中矩形由 `win-hit` 覆盖 | `release.md:20` 已按此改写；独立核对：`tests/main-sequence.test.js:13` 把 `hitButton` stub 为 `null`，`:65/:73/:76` 在用例内改成固定返回值，断言的是 `act()` / `onPointer` 之后的屏幕与关卡状态；`tests/win-hit.test.js:5-18` 用真实 `render.js` + 393×852 视口，`:21-35` 用 `getView()` 反推坐标并断言 `hitButton` 返回 `next` / `selectWin` | **关闭**：表述与测试实际覆盖面一致，且明确标注「同源视口」 |
+| **C2** | `test-plan.md:9` 的 12/12 改为 17/17，或注明 T5 只含 2 条命中用例 | `test-plan.md:9` 已改为 `17/17 tests`；本评审复跑 17/17 | **关闭**；附提示 H2（17/17 是总数，T5 的命中用例为 2 条） |
+| **F6** | 回滚补「类型 / RTO」 | `release.md:27` 已写「类型：纯代码；无数据迁移；RTO ≤ 1 分钟（源码级）」 | **关闭**；附提示 H3（步骤仍只列 complete/onPointer，且 RTO 仅源码级） |
+
+## 41. 规格符合性评审（第一层）
+
+### 41.1 AC 逐条对照
+
+| AC | 来源 | 本轮证据 | 结论 |
+|---|---|---|---|
+| AC1 第 9 关领奖页点「下一关」进入第 10 关 | `intake.md:24` | iPhone：9→10 为 tester-confirmed（`release.md:11`），10→11 有截图（`:10`）；vivo 9→10 截图在 `artifacts/`（第六轮目视；本轮未复核、未入库） | **有混合证据**：机制与「同一 `next` 路径」成立；iPhone 上的字面 9→10 仍属口头，见未验证项 2 |
+| AC2 点「返回选关」进入选关页，返回后回到领奖层 | `intake.md:25` | `tests/main-sequence.test.js:71-80` 覆盖派发与状态迁移（前轮改前失败，具判别力）；`tests/win-hit.test.js:30-35` 覆盖 `selectWin` 命中；真机仅 tester-confirmed，无截图；`release.md:19-22` 已写接受理由、残余风险与「不阻断测试版」 | **无设备证据，属知情接受**：按证据标准未验证；G3 与发布单已记录接受，未发现「未看证据即放行」的迹象 |
+| AC3 `npm test` 17/17 | `intake.md:26` | 本评审复跑 17/17；gate「项目测试」pass | **通过** |
+| AC4 `debug=1` 显示 tap/hit toast | `intake.md:27` | iPhone 截图 toast `tap 251,516 → next`；坐标经算术落在 next 矩形内；`src/main.js:189-195` 为 debug toast 实现 | **通过（设备）**；残余：未绑定构建版本 / commit |
+| 「明确不做什么」 | 立项模板 §4 | `intake.md` 无该节 | **缺**（H10，沿用；无新增范围扩张，`tools/coverage.js` 已由 `coverage-note.md` 说明） |
+| 发布单 / 测试计划一致性 | `release.md:3,9-15,19-22`；`test-plan.md:9` | 发布状态、17/17、10→11 与 9→10、gate/G3/上传、AC2 理由均已对齐；测试计划改为 17/17 | **通过**（H2 为表述精度，不阻断） |
+
+### 41.2 边界与异常路径
+
+| 边界 | 本轮核对 | 判定 |
+|---|---|---|
+| 第 12 关（最后一关）next → levels → back → win → next 循环 | `src/main.js:161-166`、`:159` | 不崩溃；无对应用例（未验证项 9） |
+| `play + won` 的防御 OR 分支 | `src/main.js:185` | 公开路径不可达；无用例（未验证项 10） |
+| `tt.getLaunchOptionsSync()` 抛错 | `src/main.js:39-42`，无 `try/catch` | **重要风险 H1**：抛错即 `start()` 中断、整局黑屏；无设备异常证据，非本轮阻断 |
+| 存档失败 | `src/platform.js:152-158` 吞异常返回 `false`；`src/main.js:25-27` 不检查 | 既有问题；不阻断 |
+| `debug` 只在启动时读一次 | `src/main.js:42` | 热启动无法临时开 debug（未验证项 12） |
+| 绘制条件与点击条件 | `src/render.js:504` 与 `src/main.js:185` 为同一组析取项，但两处各写 | 本次一致；无共享常量，属缺陷形态提示 |
+| 领奖层顶部 `select` / `sidebar` | win 分支只处理 `next` / `selectWin` | 无错误动作；不阻断 |
+
+### 41.3 规格符合性结论
+
+- AC1 / AC3 / AC4 有成立证据；AC2 无设备证据，但接受理由、残余风险、G3 note 三处一致，属「知情接受」而非无记录放行。
+- 发布单与测试计划已与证据对齐（C1 / C2 成立）；未发现「不做清单」被违反。
+- 结论：**规格符合性通过**（AC2 作为未验证项保留，见 45 节）。
+
+## 42. 代码质量评审（第二层）
+
+### 42.1 范围与复跑
+
+- `5de567c` 只改文档；`git diff e029ff5 HEAD -- src tests tools` 为空，自封版起没有代码变化，代码质量结论沿用第五至七轮。
+- 独立复跑 `node --test tests/*.test.js` → 17/17；未跑 `gate`（避免覆盖证据）。`git diff --check` 无空白 / 冲突标记。
+- 当前 `src/main.js:76-94` 的 complete 先切 `win` 再写进度；`:155-160` 的 back 按 `status` 回 `win`；`:172-234` 的 onPointer 在 win 分支只处理 `next` / `selectWin`；`:185` 保留 OR 兜底。未发现新的逻辑分支或未处理异常。
+
+### 42.2 发现表（H1–H10）
+
+| ID | 级别 | 位置 | 发现 | 理由 / 建议 |
+|---|---|---|---|---|
+| H1 | 重要（非阻断） | `src/main.js:39-42` | `tt.getLaunchOptionsSync()` 在 `start()` 顶部同步调用，只有 `typeof` 守卫、无 `try/catch` | 平台/版本抛错会中断启动；无设备异常证据，且不在本次变更目标路径；建议下个变更加保护，若下版仍不改则升级为发布前必改 |
+| H2 | 提示（文档精度） | `test-plan.md:9` | T5 写「命中区域正确（17/17 tests）」；17/17 是整套用例数，命中用例只有 `win-hit.test.js` 的 2 条 | C2 已按第七轮允许的写法完成；建议改为「17/17 全套通过；其中命中 2 条」以免读者误读 |
+| H3 | 提示（回滚完整性） | `release.md:26-27` | 回滚步骤只写「还原 `src/main.js` 的 complete/onPointer 改动」；类型/RTO 已补 | 对 win-tap-fix 的运行时差异够用；若要整段回退，建议写 `git revert -m 1 b44d514` 或恢复 `src/main.js` + `tools/coverage.js`；v0.2.10 聚合回滚还需覆盖 `09d9c0c` 的 undo/back；RTO 是源码级，不含重新构建/上传 |
+| H4 | 提示（因果可追溯） | `release.md:10`；`docs/reports/iphone16-2026-12-01.md:19-22` | 「由第 10 关点“下一关”进入」未写进 iPhone 报告；截图 + toast + 第 11 关可佐证，但因果是推断 | 建议报告补一句，避免审计者自行推算 |
+| H5 | 提示（SHA 表述） | `release.md:13` | 「最终 SHA e029ff5」；tag `v0.2.10` 指向 `67e7bd3`，`e029ff5` 是 tag 后的发布记录提交 | `src tests tools` 相同，结论不受影响；建议发布记录写明两 SHA 等价关系 |
+| H6 | 提示（审批时间线） | `win-tap-fix.json:21-27`；`release-v0.2.10.md:16,62` | JSON 的 G3 为 17:07:08 @ `e029ff5`（发布后聚合批准）；发布记录另存 16:52:31 @ `67e7bd3` 的封版批准 | 两处并存、未倒填；只读 JSON 的人看不到 16:52 那次，建议发布记录保留对照说明 |
+| H7 | 提示（相邻变更文档） | `docs/sdlc/hint-freeze-fix/release.md`；`docs/sdlc/main-sequence-tests/release.md` | 仍写「v0.2.10（待真机）」、gate 未勾；hint 仍写 14/14 | 不属于 win-tap-fix 的文档范围，但 v0.2.10 聚合审计仍有陈旧项；不影响本次放行 |
+| H8 | 提示（规格合并） | `docs/specs/star-trail.md:57-59`；`docs/specs/README.md:9-10` | 最后更新 11-29，未记录领奖层「绘制看 status、点击看 screen / back 回 win」语义 | 发布后合并 delta 的规则未执行；属文档债，非代码阻断 |
+| H9 | 提示（回滚演练） | `release.md:27`；`docs/releases/` | 无 v0.2.10 回滚演练记录；RTO 只覆盖源码级 | 测试版回滚还需重新构建/上传；建议下次发布前演练一次 |
+| H10 | 提示（需求文档） | `intake.md:22-27` | 无「明确不做什么」小节 | S 档模板要求；本次无范围扩张（`coverage.js` 有说明）；建议下个变更补齐 |
+
+### 42.3 安全评审
+
+| 项 | 证据 / 结论 | 判定 |
+|---|---|---|
+| 密钥 | gate 全仓扫描 pass（候选 181 / 扫描 175 / 跳过 6，>1MB 为 0）；本轮新增文本只有路径、SHA、链接 | 通过 |
+| 依赖 / 许可证 | 0 runtime + 0 dev；SBOM 0 components；依赖漏洞 0 | 通过 |
+| 输入 / 网络 | 触摸坐标只用于命中与数字日志；无新增网络调用、无新增权限 | 通过 |
+| 敏感数据 | 截图只有游戏画面与坐标 toast；审批 JSON 只有名字与 SHA | 通过 |
+| 可用性 | H1 的启动异常保护缺失；非本次新增输入面 | 重要、非阻断 |
+
+### 42.4 测试评审
+
+- 17/17 属实，本评审独立复跑通过；`main-sequence` 真实加载 `src/main.js` 并驱动真实状态机，是本变更最有价值的部分。
+- `main-sequence` 用 stub 注入命中结果；`win-hit` 用 renderer 自身 `getView()` 反推坐标（同源自证）。两层各自成立，合起来仍不是「独立坐标系下的命中证据」；设备截图只覆盖两个点（next / selectWin）。
+- 覆盖率 89.74 / 75.78 / 87.22 为 pass，但 `tools/coverage.js` 排除 `src/render.js`、聚合含 6 个测试文件；不能把覆盖率 pass 读作绘制 / 命中一致性的证明。
+- 仍缺：`debug=1` toast 单测、最后一关 next 循环、`play + won` 的 OR 分支、`getLaunchOptionsSync()` 抛错、AC2 的设备路径。
+
+## 43. 阻断项
+
+**0 个。** C1 / C2 / F6 的关闭条件均已成立；H1–H10 中没有需要返工的代码缺陷或证据缺口：
+
+- 代码：自 `e029ff5` 起 `src tests tools` 未变，17/17 复跑通过。
+- 门禁：`e029ff5` 的 `gate -Full` pass；`HEAD` 相对该 SHA 只有文档差异，`git diff --check` 干净。
+- 审批：G3 `approve`，by `用户`，绑定 `e029ff5`；发布单与 G3 note 均记录 AC2 的 tester-confirmed 接受。
+- 安全：gate 全仓扫描 pass；无新增依赖、权限、网络或敏感数据面。
+
+H1（启动异常保护）是唯一「重要」项，但无失败证据、不在本次目标路径，且前几轮已一致按非阻断处理；若下个版本仍不处理，建议升级为发布前必改。
+
+## 44. 结论：**通过**
+
+- **放行范围**：`win-tap-fix` 的代码、`v0.2.10` tag、`e029ff5` 的 gate/G3、上传记录，以及 `5de567c` 的发布单/测试计划修正，均可放行保留。文档修正分支可合入 `main`；合入属于发布操作，不由本评审执行。
+- **不放行 / 不包含**：AC2 的设备截图、iPhone 上 9→10 的字面证据、最后一关循环、`play + won` OR 分支、`getLaunchOptionsSync()` 异常路径、`render.js` 覆盖率、v0.2.10 回滚演练、specs 合并、相邻变更 `release.md` 的陈旧项。它们不阻断本次放行，但仍是未验证项 / 文档债。
+- **为什么不是「有条件通过」**：第七轮唯一的必做条件 C1 已按测试实际覆盖面改准，C2、F6 同时完成；没有新的代码、门禁、审批或安全缺口。H2–H10 是表述 / 流程建议，不是关闭条件。
+- **为什么不是「打回」**：没有代码缺陷需要返工，没有门禁失败，没有审批缺口；发布单与测试计划已与证据一致，AC2 的接受有书面理由与 G3 记录。
+- **表述边界**：本结论不等于「AC 全部有证据」，也不等于「12.3s 静止的根因已确认」；`intake.md:12` 仍写「根因未确认」，本评审沿用。不要重打 `v0.2.10` tag、不要重传测试版。
+- **建议顺序（不改 git，仅建议）**：① 合并 `change/release-doc-fix` 后按团队规则决定是否重跑 gate / 记录 SHA 等价；② 补 iPhone 报告的 10→11 因果一句（H4）和 T5 的「命中 2 条」（H2）；③ 下个变更处理 H1；④ 发布后将领奖层语义合并回 `docs/specs/`（H8）；⑤ 清理 hint / main-sequence 的 `release.md` 陈旧项（H7）；⑥ 补一次 v0.2.10 回滚演练（H9）。
+
+## 45. 未验证项（第八轮）
+
+| # | 未验证内容 | 为什么没验 |
+|---|---|---|
+| 1 | AC2：iPhone 16「返回选关→选关页→返回领奖层」 | 仍只有 tester-confirmed，无截图 / 录屏 / debug 样本 |
+| 2 | AC1 在 iPhone 上的字面路径 9→10 | iPhone 截图是 10→11；9→10 只有口头，vivo 截图未入库 |
+| 3 | 设备证据对应的构建版本 / commit | iPhone 报告只写入口 `preview-iphone16.png（debug=1）`，无构建号 |
+| 4 | 上传后的测试版与预览入口行为一致 | 上传记录无构建号；短链无法离线打开 |
+| 5 | `main` / tag 的远端可见性 | 本轮未访问远端（前轮 `ls-remote` 超时） |
+| 6 | 12.3s 静止的真实根因 | `intake.md:12` 明确「未确认」；本次只做兜底 |
+| 7 | iOS 上 `tt.setStorageSync` 是抛错还是阻塞 | 无真机数据 |
+| 8 | iOS 上 `tt.getLaunchOptionsSync()` 是否可能抛错 | 无真机异常数据（H1 的保守理由） |
+| 9 | 第 12 关 next → levels → back → win 的循环 | 无对应用例 |
+| 10 | `play + won` 的 OR 分支 | 状态不可达，无直接用例 |
+| 11 | 领奖页绘制矩形与命中矩形在更多坐标 / DPI 下一致 | 截图只覆盖两个点；`win-hit` 同源反推 |
+| 12 | 热启动（分享 / 侧边栏）能否开 `debug=1` | 只在启动时读一次 query |
+| 13 | 排除 `render.js` 后覆盖率与历史基线的可比性 | 口径已变，聚合值含测试文件 |
+| 14 | 从干净 clone 复核 G3 / gate | `docs/approvals/`、`artifacts/` 被 gitignore |
+| 15 | v0.2.10 回滚演练 | `docs/releases/` 无对应记录；RTO 仅源码级 |
+| 16 | specs 合并 | `docs/specs/star-trail.md` 仍停在 2026-11-29 |
+
+## 46. 评审人 / 日期（第八轮）
+
+- 规格符合性评审：agent-37（独立上下文，未参与实现）
+- 代码质量评审：agent-37（只读走查 + 独立复跑测试 + 截图目视 + 坐标算术核对）
+- 安全评审：agent-37（基于 gate 证据 + 只读走查）
+- 日期：2026-12-01
+- 说明：本记录为独立评审意见，不代表批准。G3 以 `docs/approvals/win-tap-fix.json` 为准（`approve` / `用户` / `e029ff5`）。本轮只追加本文件到 `docs/reviews/win-tap-fix.md`，未改 `src` / `main`、未提交、未发布；评审后除本文件外工作树为空。
