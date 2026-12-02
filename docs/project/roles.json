@@ -1,0 +1,7 @@
+{
+  "approvers": ["用户"],
+  "releaseManagers": ["用户"],
+  "rollbackOwner": "lead",
+  "implementers": ["lead"],
+  "note": "本机身份审批；G3 使用 RSA-SHA256 签名，public.pem 在 docs/approvals/"
+}
