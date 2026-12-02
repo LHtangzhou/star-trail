@@ -1,0 +1,4 @@
+{"at":"2026-12-02T12:02:19.7266558+08:00","event":"approve","change":"release-0.2.13","gate":"G3","by":"用户","sha":"dac8f975a87cdc90da692af4bbe147b2fe2563d6","note":"signed approval at final main dac8f97"}
+{"at":"2026-12-02T12:02:20.4815033+08:00","event":"approve","change":"win-tap-fix","gate":"G3","by":"用户","sha":"dac8f975a87cdc90da692af4bbe147b2fe2563d6","note":"signed approval at final main dac8f97"}
+{"at":"2026-12-02T12:02:21.2366757+08:00","event":"approve","change":"hint-freeze-fix","gate":"G3","by":"用户","sha":"dac8f975a87cdc90da692af4bbe147b2fe2563d6","note":"signed approval at final main dac8f97"}
+{"at":"2026-12-02T12:02:21.9867172+08:00","event":"approve","change":"main-sequence-tests","gate":"G3","by":"用户","sha":"dac8f975a87cdc90da692af4bbe147b2fe2563d6","note":"signed approval at final main dac8f97"}
