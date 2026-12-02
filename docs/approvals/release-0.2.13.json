@@ -1,0 +1,31 @@
+{
+  "changeId": "release-0.2.13",
+  "title": "版本 0.2.13 自动发现回归",
+  "size": "S",
+  "createdAt": "2026-12-02 00:32:28",
+  "gates": {
+    "G1": {
+      "decision": "pending",
+      "by": "",
+      "at": "",
+      "sha": "",
+      "note": ""
+    },
+    "G2": {
+      "decision": "pending",
+      "by": "",
+      "at": "",
+      "sha": "",
+      "note": ""
+    },
+    "G3": {
+      "decision": "approve",
+      "by": "用户",
+      "at": "2026-12-02 12:02:19",
+      "sha": "dac8f975a87cdc90da692af4bbe147b2fe2563d6",
+      "note": "signed approval at final main dac8f97",
+      "sig": "Jyj9mptDK3iNRFdueJEaPGP2yAgtYw0FlA8RmsQmPZyBFdajBzPEXquVy+LFOKzivV4tg0wy/tiiy/03iwjyNbYJSRbFDEzOO5DfiHKgMu5tRkEEmoZjD2pAL4MFrQxkxvFxYbZ3/FnRVBKCq7yLMj9AFV+JUP+86ePp3qJwL9wYRk9ILWSviq4/1lCKB53RbIct9IxePAahYsLYX9zHET4xJkPYD2rcYOtbFz6NWvR0qZZat/AAlHqIiRLeExoVpOfF376DUXzh4QSt3OSr672PtHkbmdwa1sVeBrhFzWr05goMAr45nwgJEv7IFCMq5R5CowRQcP7Q7LDdTee7Bw==",
+      "keyId": "rsa-2048-sha256"
+    }
+  }
+}

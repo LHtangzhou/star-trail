@@ -21,9 +21,11 @@
     "G3": {
       "decision": "approve",
       "by": "用户",
-      "at": "2026-12-01 23:47:50",
-      "sha": "b868c558a389867ed3cb71e7e9550d9ebf205776",
-      "note": "v0.2.10 final main b868c55; aggregate release approval"
+      "at": "2026-12-02 12:02:20",
+      "sha": "dac8f975a87cdc90da692af4bbe147b2fe2563d6",
+      "note": "signed approval at final main dac8f97",
+      "sig": "IdBLNOHtCPi8J0a5URmH9wXuAcR9iBljcIaSz3gJU0pxcVXTBvKrbZI461I6w6HafR4E/FVeB2twY11ruvgYDpjqqkzj/gwovYbkM1cgUv4ISJjGjDXnfd0R1d1N/v48E4GKmJ8TQouJeJfxm8rwhilZe9NSRN5IKCRDgpsWFQcnb8LSoGeAmsoTjzZEdnC7Pn7lXDirnZIgNqgO/jhgazST2nTdqcaxwZejaOP1G0KymQKLaP613poC6oipTGE5vG5eY/T87RZwpEd/7OHpidz2oouRWwQVQTfavBd74wigPNTb8iAN39679JjJApE651FBnYjSRBRcidgIEPE9Jw==",
+      "keyId": "rsa-2048-sha256"
     }
   }
 }
